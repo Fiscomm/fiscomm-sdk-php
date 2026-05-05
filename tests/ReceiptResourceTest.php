@@ -7,7 +7,6 @@ namespace Fiscomm\Sdk\Tests;
 use Fiscomm\Sdk\DTOs\CreateReceiptRequestDto;
 use Fiscomm\Sdk\DTOs\ItemDto;
 use Fiscomm\Sdk\DTOs\PaymentDto;
-use Fiscomm\Sdk\DTOs\RefundReceiptRequestDto;
 use Fiscomm\Sdk\Enums\InvoiceType;
 use Fiscomm\Sdk\Enums\TransactionType;
 use Fiscomm\Sdk\Exceptions\FiscommApiException;
@@ -106,45 +105,4 @@ class ReceiptResourceTest extends TestCase
         $this->assertEquals(123, $result['id']);
     }
 
-    public function testFullRefundSuccess(): void
-    {
-        $responseData = [
-            'correlationId' => 'test-refund-id',
-            'receipt' => [
-                'invoiceNumber' => 'INV-123-REFUND',
-                'transactionType' => 'refund',
-            ]
-        ];
-
-        $client = $this->getClient([
-            new Response(201, ['Content-Type' => 'application/json'], json_encode($responseData))
-        ]);
-
-        $payload = new RefundReceiptRequestDto(buyerId: '10:123456789');
-        $result = $client->receipts()->fullRefund('INV-123', $payload);
-
-        $this->assertEquals('test-refund-id', $result['correlationId']);
-        $this->assertEquals('INV-123-REFUND', $result['receipt']['invoiceNumber']);
-        $this->assertEquals('refund', $result['receipt']['transactionType']);
-    }
-
-    public function testRefundAliasCallsFullRefund(): void
-    {
-        $responseData = [
-            'correlationId' => 'test-refund-id',
-            'receipt' => [
-                'invoiceNumber' => 'INV-123-REFUND',
-                'transactionType' => 'refund',
-            ]
-        ];
-
-        $client = $this->getClient([
-            new Response(201, ['Content-Type' => 'application/json'], json_encode($responseData))
-        ]);
-
-        $result = $client->receipts()->refund('INV-123', ['buyerId' => '10:123456789']);
-
-        $this->assertEquals('test-refund-id', $result['correlationId']);
-        $this->assertEquals('INV-123-REFUND', $result['receipt']['invoiceNumber']);
-    }
 }

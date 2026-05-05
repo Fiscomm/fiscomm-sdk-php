@@ -9,7 +9,6 @@ use Fiscomm\Sdk\DTOs\CreateBulkReceiptRequestDto;
 use Fiscomm\Sdk\DTOs\CreateReceiptAsyncRequestDto;
 use Fiscomm\Sdk\DTOs\CreateReceiptDraftRequestDto;
 use Fiscomm\Sdk\DTOs\CreateReceiptRequestDto;
-use Fiscomm\Sdk\DTOs\RefundReceiptRequestDto;
 use Fiscomm\Sdk\DTOs\SendReceiptEmailRequestDto;
 use Fiscomm\Sdk\DTOs\UpdateReceiptDraftRequestDto;
 use Fiscomm\Sdk\Enums\InvoiceType;
@@ -86,30 +85,6 @@ class ReceiptResource
             'json' => $dto->toArray(),
         ]);
         return json_decode($response->getBody()->getContents(), true);
-    }
-
-    /**
-     * POST /receipt/{invoiceNumber}/refund/full
-     * Perform a full refund of a previously issued receipt identified by its invoice number.
-     *
-     * @param array<string, mixed>|RefundReceiptRequestDto $data
-     */
-    public function fullRefund(string $invoiceNumber, array|RefundReceiptRequestDto $data): array
-    {
-        $response = $this->client->request('POST', "/receipt/" . rawurlencode($invoiceNumber) . "/refund/full", [
-            'json' => $data instanceof RefundReceiptRequestDto ? $data->toArray() : $data,
-        ]);
-        return json_decode($response->getBody()->getContents(), true);
-    }
-
-    /**
-     * Alias for fullRefund() kept for backward compatibility.
-     *
-     * @param array<string, mixed>|RefundReceiptRequestDto $data
-     */
-    public function refund(string $invoiceNumber, array|RefundReceiptRequestDto $data): array
-    {
-        return $this->fullRefund($invoiceNumber, $data);
     }
 
     /**

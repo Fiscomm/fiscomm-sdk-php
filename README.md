@@ -7,7 +7,8 @@ Official PHP SDK for the [Fiscomm Public API](https://api.fiscomm.rs). Supports 
 ## Installation
 
 ```bash
-composer require fiscomm/sdk
+composer config repositories.fiscomm-sdk vcs https://github.com/Fiscomm/fiscomm-sdk-php
+composer require fiscomm/sdk:dev-main
 ```
 
 > **PHP ≥ 8.1** required.
@@ -106,32 +107,7 @@ $created = $client->receipts()->create(
 echo $created['receipt']['invoiceNumber'];
 ```
 
-### 2) Full refund po broju racuna
-
-```php
-use Fiscomm\Sdk\DTOs\RefundReceiptRequestDto;
-
-$refunded = $client->receipts()->fullRefund(
-    $created['receipt']['invoiceNumber'],
-    new RefundReceiptRequestDto(
-        buyerId: '10:123456789',
-        orderNumber: 'REF-' . time()
-    )
-);
-
-echo $refunded['receipt']['invoiceNumber'];
-```
-
-### 3) Refund alias (kompatibilnost)
-
-```php
-$refunded2 = $client->receipts()->refund(
-    $created['receipt']['invoiceNumber'],
-    ['buyerId' => '10:123456789']
-);
-```
-
-### 4) Advance finalize tok
+### 2) Advance finalize tok
 
 ```php
 $finalized = $client->receipts()->finalizeAdvance(
@@ -157,7 +133,7 @@ echo $finalized['refundReceipt']['invoiceNumber'];
 echo $finalized['finalReceipt']['invoiceNumber'];
 ```
 
-### 5) Preporuke za bezbednost
+### 3) Preporuke za bezbednost
 
 - Ne upisujte API kljuceve direktno u kod.
 - Koristite env varijable (npr. FISCOMM_API_KEY).
@@ -180,19 +156,6 @@ $result = $client->receipts()->createAsync($invoiceType, $transactionType, $dto)
 #### Create bulk receipts
 ```php
 $result = $client->receipts()->createBulk($invoiceType, $transactionType, $dto);
-```
-
-#### Full refund by invoice number
-```php
-use Fiscomm\Sdk\DTOs\RefundReceiptRequestDto;
-
-$result = $client->receipts()->fullRefund(
-    'RX-123',
-    new RefundReceiptRequestDto(buyerId: '10:123456789')
-);
-
-// Alias still available:
-// $client->receipts()->refund('RX-123', ['buyerId' => '10:123456789']);
 ```
 
 #### Drafts

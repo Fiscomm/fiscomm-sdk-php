@@ -7,6 +7,5 @@ namespace Fiscomm\Sdk\Enums;
 enum TransactionType: string
 {
     case Sale     = 'sale';
-    case Refund   = 'refund';
     case Finalize = 'finalize';
 }
