@@ -1,7 +1,5 @@
 # Fiscomm PHP SDK
 
-> Note: This SDK was AI-generated and has been tested, but it may still contain issues or edge cases. Please validate thoroughly in your environment before production use.
-
 Official PHP SDK for the [Fiscomm Public API](https://api.fiscomm.rs). Supports all API-key accessible endpoints for fiscal receipt creation, archive querying, and authentication.
 
 ## Installation
@@ -210,3 +208,9 @@ try {
 composer install
 composer test
 ```
+
+---
+
+## License
+
+Released under the [MIT License](LICENSE).
